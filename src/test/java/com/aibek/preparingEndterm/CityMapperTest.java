@@ -8,6 +8,7 @@ import com.aibek.preparingEndterm.entity.NationEntity;
 import com.aibek.preparingEndterm.mapper.CityMapper;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import org.mapstruct.factory.Mappers;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
@@ -16,10 +17,9 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-@SpringBootTest
+
 public class CityMapperTest {
-    @Autowired
-    private CityMapper cityMapper;
+    private final CityMapper cityMapper = Mappers.getMapper(CityMapper.class);
 
     @Test
     void convertEntityToDtoTest(){

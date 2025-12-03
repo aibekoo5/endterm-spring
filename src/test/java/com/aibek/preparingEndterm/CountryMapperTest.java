@@ -2,9 +2,11 @@ package com.aibek.preparingEndterm;
 
 import com.aibek.preparingEndterm.dto.CountryDto;
 import com.aibek.preparingEndterm.entity.CountryEntity;
+import com.aibek.preparingEndterm.mapper.CityMapper;
 import com.aibek.preparingEndterm.mapper.CountryMapper;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import org.mapstruct.factory.Mappers;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
@@ -12,10 +14,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 
-@SpringBootTest
 public class CountryMapperTest {
-    @Autowired
-    private CountryMapper countryMapper;
+    private final CountryMapper countryMapper = Mappers.getMapper(CountryMapper.class);
 
     @Test
     void convertEntityToDtoTest(){

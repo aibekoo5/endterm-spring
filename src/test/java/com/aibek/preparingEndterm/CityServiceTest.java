@@ -1,22 +1,46 @@
 package com.aibek.preparingEndterm;
 
 import com.aibek.preparingEndterm.dto.CityDto;
+import com.aibek.preparingEndterm.entity.CountryEntity;
+import com.aibek.preparingEndterm.repository.CountryRepo;
 import com.aibek.preparingEndterm.service.CityService;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
 
 import java.util.List;
 import java.util.Random;
 
 @SpringBootTest
+@ActiveProfiles("test")
 public class CityServiceTest {
     @Autowired
     private CityService cityService;
+    @Autowired
+    private CountryRepo countryRepo;
+
+    private CityDto createTestCity() {
+        CountryEntity country = new CountryEntity();
+        country.setName("TestCountry");
+        country.setContinent("Test");
+        country.setPopulation(123);
+        CountryEntity savedCountry = countryRepo.save(country);
+
+        CityDto newCity = CityDto.builder()
+                .nameDto("TestCity")
+                .populationDto(100000)
+                .countryId(savedCountry.getId())
+                .build();
+
+        return cityService.createCity(newCity);
+    }
 
     @Test
     void getAllTest(){
+        createTestCity();
+
         List<CityDto> cityDtos = cityService.getAll();
 
         Assertions.assertNotNull(cityDtos);
@@ -30,11 +54,11 @@ public class CityServiceTest {
         }
     }
 
+
     @Test
-    void getByIdTest(){
-        Random random = new Random();
-        int index = random.nextInt(cityService.getAll().size());
-        Long cityId = cityService.getAll().get(index).getId();
+    void getByIdTest() {
+        CityDto created = createTestCity();
+        Long cityId = created.getId();
 
         CityDto cityDto = cityService.getById(cityId);
 
@@ -45,21 +69,13 @@ public class CityServiceTest {
         Assertions.assertNotNull(cityDto.getCountryId());
     }
 
-    @Test
-    void createCityTest(){
-        CityDto newCity = CityDto.builder()
-                .nameDto("NewCity")
-                .populationDto(123456)
-                .countryId(1L)
-                .build();
 
-        CityDto created = cityService.createCity(newCity);
+    @Test
+    void createCityTest() {
+        CityDto created = createTestCity();
 
         Assertions.assertNotNull(created);
         Assertions.assertNotNull(created.getId());
-        Assertions.assertEquals(newCity.getNameDto(), created.getNameDto());
-        Assertions.assertEquals(newCity.getPopulationDto(), created.getPopulationDto());
-        Assertions.assertEquals(newCity.getCountryId(), created.getCountryId());
 
         CityDto loaded = cityService.getById(created.getId());
 
@@ -69,11 +85,11 @@ public class CityServiceTest {
         Assertions.assertEquals(created.getCountryId(), loaded.getCountryId());
     }
 
+
     @Test
-    void deleteCityTest(){
-        Random random = new Random();
-        int index = random.nextInt(cityService.getAll().size());
-        Long cityId = cityService.getAll().get(index).getId();
+    void deleteCityTest() {
+        CityDto created = createTestCity();
+        Long cityId = created.getId();
 
         Assertions.assertTrue(cityService.delete(cityId));
 

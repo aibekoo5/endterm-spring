@@ -5,16 +5,13 @@ import com.aibek.preparingEndterm.entity.NationEntity;
 import com.aibek.preparingEndterm.mapper.NationMapper;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
+import org.mapstruct.factory.Mappers;
 
 import java.util.ArrayList;
 import java.util.List;
 
-@SpringBootTest
 public class NationMapperTest {
-    @Autowired
-    private NationMapper nationMapper;
+    private final NationMapper nationMapper = Mappers.getMapper(NationMapper.class);
 
     @Test
     void convertEntityToDtoTest(){
