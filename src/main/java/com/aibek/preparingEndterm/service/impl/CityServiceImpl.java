@@ -9,11 +9,13 @@ import com.aibek.preparingEndterm.repository.CountryRepo;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import com.aibek.preparingEndterm.service.*;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
 @Service
 @RequiredArgsConstructor
+@Transactional(readOnly = true)
 public class CityServiceImpl implements CityService {
     private final CityMapper cityMapper;
     private final CityRepo cityRepo;
@@ -30,6 +32,7 @@ public class CityServiceImpl implements CityService {
     }
 
     @Override
+    @Transactional
     public CityDto createCity(CityDto cityDto) {
         CityEntity cityEntity = cityMapper.toEntity(cityDto);
 
@@ -41,6 +44,7 @@ public class CityServiceImpl implements CityService {
     }
 
     @Override
+    @Transactional
     public CityDto updateCity(Long id, CityDto cityDto) {
         CityEntity updateCityEntity = cityRepo.findById(id).orElse(null);
 
@@ -57,6 +61,7 @@ public class CityServiceImpl implements CityService {
     }
 
     @Override
+    @Transactional
     public boolean delete(Long id) {
         if (cityRepo.existsById(id)) {
             cityRepo.deleteById(id);
